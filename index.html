@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Mair Move — a minimal guided workout space.">
+  <title>Mair Move</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="workouts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+         <!--
+      <a class="wordmark" href="#home" aria-label="Mair Move home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>mair<span class="wordmark-light">move</span></span></a>
+      <div class="topbar-note"><span class="status-dot"></span> YOUR SPACE TO MOVE</div>
+       -->
+    </header>
+
+    <main id="app" class="main-content" aria-live="polite">
+      <section id="home-screen" class="screen home-screen">
+        <!--
+        <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL MOVEMENT SYSTEM <span class="eyebrow-line"></span></div>
+        <h1>Make room<br><span>to move.</span></h1>
+        <p class="intro-copy">A little movement, one phase at a time.<br>Choose where you want to begin.</p>
+        -->
+        <div class="phase-panel" aria-label="Workout phases">
+     <!-- <div class="panel-heading"><span>YOUR ROUTINE</span><span class="panel-heading-right">01 — 03</span></div> -->
+          <div class="panel-heading"><span>YOUR ROUTINE</span><span class="panel-heading-right"> </span></div>
+          <div class="phase-row" data-phase-row="warmup">
+      <!--  <div class="phase-info"><span class="phase-index">01</span><div><h2>Warm-up</h2><p>Get ready to move</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div> -->
+            <div class="phase-info"><span class="phase-index">A</span><div><h2>Warm-up</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+            <button class="go-button" data-start-phase="warmup">GO <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="phase-row" data-phase-row="strength">
+      <!--  <div class="phase-info"><span class="phase-index">02</span><div><h2>Strength</h2><p>Build a little power</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div> -->
+            <div class="phase-info"><span class="phase-index">B</span><div><h2>Strength</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+            <button class="go-button" data-start-phase="strength">GO <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="phase-row" data-phase-row="yoga">
+       <!-- <div class="phase-info"><span class="phase-index">03</span><div><h2>Yoga</h2><p>Slow down and reset</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>  -->
+            <div class="phase-info"><span class="phase-index">C</span><div><h2>Yoga</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+            <button class="go-button" data-start-phase="yoga">GO <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+ <!--   <p class="home-footnote"><span>✳</span> TAKE IT AT YOUR OWN PACE</p>  -->
+        <p class="home-footnote"><span></span> </p>
+      </section>
+
+      <section id="warmup-screen" class="screen workout-screen" hidden>
+        <div class="screen-topline"><button class="text-button" data-action="home">← HOME</button><span class="eyebrow-label">WARM-UP</span></div>
+  <!--  <div class="workout-heading"><div class="eyebrow"><span class="eyebrow-line"></span> GET READY <span class="eyebrow-line"></span></div><h1 class="compact-title">Warm-up<span class="title-period">.</span></h1><p class="screen-subtitle">Move through each exercise in your own time.</p></div>  -->
+  <!--  <div class="workout-heading"><div class="eyebrow"><span class="eyebrow-line"> </span> <span class="eyebrow-line"></span></div> <h1 class="compact-title">Warm-up<span class="title-period">.</span></h1> <p class="screen-subtitle">Move through each exercise in your own time.</p> </div> -->
+        <div class="exercise-card manual-card">
+  <!--    <div class="exercise-card-top"><span id="warmup-count" class="mono-label">01 / 10</span><span class="mono-label">NO TIMER</span></div> -->
+          <div class="exercise-card-top"><span id="warmup-count" class="mono-label">01 / 10</span><span class="mono-label"> </span></div>
+          <div id="warmup-visual" class="exercise-visual" role="img" aria-label="Decorative exercise placeholder"><div class="visual-grid"></div><div class="pixel-sun"></div><div class="pixel-figure"><span></span><i></i></div><span class="visual-caption">MOVEMENT STUDY <b>✳</b></span></div>
+   <!--   <div class="exercise-details"><span class="detail-kicker">UP NEXT, RIGHT NOW</span><h2 id="warmup-name">March in Place</h2><p id="warmup-description">A gentle way to bring some energy into your body.</p></div> -->
+          <div class="exercise-details"><span class="detail-kicker"> </span><h2 id="warmup-name">March in Place</h2><p id="warmup-description"> </p></div>  
+          <div class="manual-progress" id="warmup-dots" aria-label="Exercise progress"></div>
+          <div class="manual-actions"><button class="secondary-button" data-action="home">EXIT</button><button id="warmup-next" class="primary-button">NEXT<span>→</span></button></div>
+        </div>
+      </section>
+
+      <section id="strength-intro-screen" class="screen workout-screen" hidden>
+        <div class="screen-topline"><button class="text-button" data-action="home">← HOME</button><span class="eyebrow-label">STRENGTH / SETUP</span></div>
+        <div class="workout-heading"><div class="eyebrow"><span class="eyebrow-line"></span> BUILD SOME POWER <span class="eyebrow-line"></span></div><h1 class="compact-title">Strength<span class="title-period">.</span></h1><p class="screen-subtitle">Five movements. A steady rhythm. Your pace, your effort.</p></div>
+        <div class="setup-card">
+          <div class="setup-stat"><span class="detail-kicker">THE FORMAT</span><div class="format-line"><strong>20</strong><span>SEC OFF</span><b>+</b><strong>40</strong><span>SEC ON</span></div><p>One minute per exercise · 5 exercises per round</p></div>
+          <div class="round-picker"><label for="round-select">NUMBER OF ROUNDS</label><div class="select-wrap"><select id="round-select"><option value="1">01 round</option><option value="2">02 rounds</option><option value="3" selected>03 rounds</option><option value="4">04 rounds</option><option value="5">05 rounds</option></select><span aria-hidden="true">⌄</span></div></div>
+          <div class="duration-line"><span>ESTIMATED DURATION</span><strong id="strength-duration">15 MIN</strong></div>
+          <div class="setup-actions"><button class="secondary-button" data-action="home">BACK</button><button id="strength-start" class="primary-button">START WORKOUT <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section id="timer-screen" class="screen timer-screen" hidden>
+        <div class="screen-topline"><button class="text-button" data-action="home">← HOME</button><span id="timer-workout-label" class="eyebrow-label">STRENGTH / INTERVAL</span></div>
+        <div class="timer-meta"><span id="timer-round" class="mono-label">ROUND 01 / 03</span><span id="timer-exercise-count" class="mono-label">EXERCISE 01 / 05</span></div>
+        <div id="timer-state" class="timer-state state-off"><span class="state-indicator"></span><span id="timer-state-label">GET READY</span><span id="timer-phase-hint" class="state-hint">UP NEXT</span></div>
+        <div class="timer-exercise"><div id="timer-visual" class="exercise-visual timer-visual" role="img" aria-label="Decorative exercise placeholder"><div class="visual-grid"></div><div class="pixel-sun"></div><div class="pixel-figure"><span></span><i></i></div><span class="visual-caption">MOVEMENT STUDY <b>✳</b></span></div><div class="timer-exercise-name"><span class="detail-kicker">CURRENT MOVEMENT</span><h1 id="timer-exercise-name">Kettlebell Deadlift</h1></div></div>
+        <div class="timer-readout"><div id="timer-digits" class="timer-digits" role="timer" aria-live="off">00:20</div><div class="timer-progress-track"><div id="timer-progress" class="timer-progress"></div></div><div class="timer-scale"><span id="timer-elapsed-label">INTERVAL START</span><span id="timer-total-label">20 SECOND PREVIEW</span></div></div>
+        <div class="timer-controls"><button id="timer-pause" class="primary-button pause-button">PAUSE <span>Ⅱ</span></button><div id="paused-actions" class="paused-actions" hidden><button id="timer-resume" class="primary-button">RESUME <span>▶</span></button><button id="timer-exit" class="secondary-button">EXIT WORKOUT</button></div></div>
+        <p class="timer-footnote">BREATHE · FOCUS · KEEP MOVING</p>
+      </section>
+
+      <section id="complete-screen" class="screen complete-screen" hidden>
+        <div class="completion-symbol"><span>✓</span></div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> SESSION COMPLETE <span class="eyebrow-line"></span></div>
+        <h1 class="compact-title">Well moved<span class="title-period">.</span></h1>
+        <p id="complete-copy" class="screen-subtitle">You made time for yourself. That counts.</p>
+        <div class="completion-stamp"><span class="stamp-star">✳</span><div><strong id="complete-phase">STRENGTH</strong><small>ONE PHASE IN THE BOOKS</small></div><span class="stamp-check">✓</span></div>
+        <button id="complete-exit" class="primary-button completion-exit">BACK TO HOME <span>→</span></button>
+      </section>
+    </main>
+
+<!-- <footer class="site-footer"><span>MAIR MOVE <span class="footer-dot">·</span> MOVE A LITTLE, OFTEN</span><span class="footer-version">MM / 001</span></footer> -->
+     <footer class="site-footer"><span> <span class="footer-dot"> </span> </span><span class="footer-version"> </span></footer>
+  </div>
+</body>
+</html>
